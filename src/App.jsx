@@ -120,11 +120,17 @@ const GanttChart = () => {
                 <div className="flex flex-1">
                   {[...Array(4)].map((_, weekIdx) => (
                     <div key={weekIdx} className="flex-1 flex">
-                      {[...Array(7)].map((_, dayIdx) => (
-                        <div key={dayIdx} className="flex-1 text-center p-2 text-xs text-gray-400 border-r border-slate-700">
-                          D{weekIdx * 7 + dayIdx + 1}
-                        </div>
-                      ))}
+                      {[...Array(7)].map((_, dayIdx) => {
+                        const date = new Date(2024, 10, 3); // November 3, 2024
+                        date.setDate(date.getDate() + (weekIdx * 7 + dayIdx));
+                        const month = date.toLocaleDateString('en-US', { month: 'short' });
+                        const day = date.getDate();
+                        return (
+                          <div key={dayIdx} className="flex-1 text-center p-2 text-xs text-gray-400 border-r border-slate-700">
+                            {month} {day}
+                          </div>
+                        );
+                      })}
                     </div>
                   ))}
                 </div>
